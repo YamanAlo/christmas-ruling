@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="جمعٌ للأدلة الشرعية والنقول الفقهية من أمهات الكتب والمصادر الرسمية في حكم المشاركة في الأعياد الدينية لغير المسلمين والتهنئة بها">
+<title>الكريسمس وحكم المشاركة فيه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('th');
+    const valid = saved === 'light' || saved === 'dark';
+    const initial = valid ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = initial;
+  } catch (_) {}
+})();
+</script>
+<style>
+/* ==========================================================================
+ * Editorial Research Dossier — Crisp Monochrome Light & Dark Tokens
+ * 4px spacing grid · Max 2 surface levels · Single theme mechanism
+ * Logical RTL CSS properties · Mobile-first touch comfort
+ * ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-ui: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Amiri", "Traditional Arabic", Georgia, serif;
+
+  /* 4px Spacing Scale (4, 6, 8, 12, 16, 24, 32, 48, 72) */
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-18: 72px;
+
+  /* Concentric Radii (outer = inner + padding) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Motion (transform & opacity only — never transition: all) */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasised: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  /* Layout */
+  --header-height: 56px;
+  --measure: 42rem;
+  --toc-width: 248px;
+  --page-max: 1040px;
+
+  /* Z-Order */
+  --z-content: 1;
+  --z-chrome: 10;
+  --z-sheet: 30;
+}
+
+/* Light Theme — Preserving original crisp off-white & ink black tokens */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --bd: #e1e1dc;
+  --tx: #17181a;
+  --mu: #63666d;
+
+  --surface-canvas: var(--bg);
+  --surface-subtle: #ecece8;
+  --surface-raised: var(--card);
+  --surface-hover: #e4e4df;
+  --surface-active-pill: var(--card);
+
+  --text-primary: var(--tx);
+  --text-secondary: #43464c;
+  --text-muted: var(--mu);
+
+  --accent: var(--tx);
+  --border-hairline: var(--bd);
+  --border-subtle: rgb(23 24 26 / 0.07);
+  --focus-ring: var(--tx);
+  --highlight-selection: rgb(23 24 26 / 0.13);
+
+  --shadow-control: 0 1px 2px rgb(0 0 0 / 0.05), 0 1px 3px rgb(0 0 0 / 0.04);
+  --shadow-sheet: 0 1px 2px rgb(0 0 0 / 0.03), 0 4px 12px -6px rgb(0 0 0 / 0.06);
+  --shadow-drawer: 0 4px 12px rgb(0 0 0 / 0.08), 0 20px 44px -12px rgb(0 0 0 / 0.16);
+}
+
+/* Dark Theme — Preserving original obsidian black & alabaster white tokens */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --card: #111214;
+  --bd: #2a2c31;
+  --tx: #ececee;
+  --mu: #9b9da5;
+
+  --surface-canvas: var(--bg);
+  --surface-subtle: #141518;
+  --surface-raised: var(--card);
+  --surface-hover: #1c1e22;
+  --surface-active-pill: #1f2126;
+
+  --text-primary: var(--tx);
+  --text-secondary: #c1c3ca;
+  --text-muted: var(--mu);
+
+  --accent: var(--tx);
+  --border-hairline: var(--bd);
+  --border-subtle: rgb(255 255 255 / 0.07);
+  --focus-ring: var(--tx);
+  --highlight-selection: rgb(236 236 238 / 0.2);
+
+  --shadow-control: 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-sheet: 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-drawer: 0 0 0 1px rgb(255 255 255 / 0.1), 0 20px 48px rgb(0 0 0 / 0.72);
+}
+
+/* Suppress ALL transitions during theme swap (Interfaces.dev #14) */
+[data-theme-switching],
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Base Reset & Typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  scroll-padding-top: calc(var(--space-6) + env(safe-area-inset-top, 0px));
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.85;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+::selection {
+  background-color: var(--highlight-selection);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: auto;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* Visually hidden utilities */
+.sr-only,
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-4);
+  z-index: 100;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--text-primary);
+  color: var(--surface-canvas);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Top Utility Bar — Cleanly grounded at document top with reading progress hairline */
+.topbar {
+  position: relative;
+  z-index: var(--z-chrome);
+  background-color: var(--surface-canvas);
+  border-block-end: 1px solid var(--border-hairline);
+  padding-block-start: env(safe-area-inset-top, 0px);
+}
+
+.topbar-inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  min-height: var(--header-height);
+  padding-inline: var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.topbar-start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.topbar-kicker {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.topbar-dot {
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+
+.topbar-pos {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* Progress line anchored cleanly along topbar bottom edge */
+.progress-track {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  height: 2px;
+  pointer-events: none;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent);
+  transform-origin: right center;
+  transform: scaleX(0.125);
+  transition: transform var(--duration-base) var(--ease-emphasised);
+  will-change: transform;
+}
+
+/* Segmented Controls — Concentric radii: outer 10px = inner 6px + padding 4px */
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+}
+
+.seg-btn {
+  min-height: 32px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+}
+
+.seg-btn[aria-pressed="true"] {
+  background-color: var(--surface-active-pill);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-control);
+}
+
+.seg-btn:active {
+  transform: scale(0.97);
+}
+
+/* Icon & Compact Controls */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  min-width: 40px;
+  min-height: 40px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+}
+
+.icon-btn--surface {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.icon-btn--with-label {
+  padding-inline-start: var(--space-2);
+  padding-inline-end: var(--space-3);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* Cross-fade icon swap (Theme sun↔moon & Copy link↔check, Interfaces.dev #12) */
+.swap-icon {
+  position: relative;
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.swap-icon .icon {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard),
+              filter var(--duration-base) var(--ease-standard);
+}
+
+.theme-btn .icon-sun {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(4px);
+}
+
+[data-theme="dark"] .theme-btn .icon-moon {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(4px);
+}
+
+[data-theme="dark"] .theme-btn .icon-sun {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.copy-btn .icon-check {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(4px);
+  color: var(--text-primary);
+}
+
+.copy-btn[data-copied="true"] .icon-link {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(4px);
+}
+
+.copy-btn[data-copied="true"] .icon-check {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+/* Mobile Index Trigger (shown only below 768px) */
+.mobile-toc-trigger {
+  display: none;
+}
+
+/* Page Frame */
+.page {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--space-8);
+  padding-block-start: var(--space-12);
+}
+
+/* Editorial Header — Full-width hairline framing both columns */
+.dossier-header {
+  padding-block-end: var(--space-8);
+  border-block-end: 1px solid var(--border-hairline);
+}
+
+.dossier-header-inner {
+  max-width: var(--measure);
+}
+
+.dossier-title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(28px, 4.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.dossier-lead {
+  margin: var(--space-3) 0 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+
+/* Quiet Editorial Colophon */
+.colophon {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-6);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.colophon-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  white-space: nowrap;
+}
+
+.colophon-num {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two-Column Scholarly Workspace: Sticky Index + Reading Sheet */
+.workspace {
+  display: grid;
+  grid-template-columns: var(--toc-width) minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+  margin-block-start: var(--space-8);
+}
+
+/* Desktop Sticky Index */
+.toc {
+  position: sticky;
+  inset-block-start: var(--space-6);
+}
+
+.toc-heading {
+  margin: 0 0 var(--space-3);
+  padding-inline: var(--space-3);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.toc-group + .toc-group {
+  margin-block-start: var(--space-6);
+}
+
+.toc-group-label {
+  margin: 0 0 var(--space-2);
+  padding-inline: var(--space-3);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.toc-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-align: start;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+}
+
+.toc-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: var(--space-2);
+  width: 2px;
+  border-radius: 1px;
+  background-color: var(--accent);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity var(--duration-fast) var(--ease-standard),
+              transform var(--duration-base) var(--ease-emphasised);
+}
+
+.toc-item[aria-selected="true"],
+.toc-item[aria-current="location"] {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.toc-item[aria-selected="true"]::before,
+.toc-item[aria-current="location"]::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.toc-item:active {
+  transform: scale(0.985);
+}
+
+.toc-num {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  min-width: 20px;
+}
+
+.toc-item[aria-selected="true"] .toc-num,
+.toc-item[aria-current="location"] .toc-num {
+  color: var(--text-primary);
+}
+
+.toc-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Mobile Full Index Bottom Sheet */
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  background-color: rgb(0 0 0 / 0.44);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.mobile-drawer-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: calc(var(--z-sheet) + 1);
+  max-height: calc(100% - 72px);
+  overflow-y: auto;
+  background-color: var(--surface-raised);
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+  box-shadow: var(--shadow-drawer);
+  padding: var(--space-4) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform var(--duration-base) var(--ease-emphasised),
+              visibility var(--duration-base) var(--ease-standard);
+}
+
+.mobile-drawer[data-open="true"] {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block-end: var(--space-3);
+  margin-block-end: var(--space-4);
+  border-block-end: 1px solid var(--border-hairline);
+}
+
+.mobile-drawer-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Reading Column (Directly on Level 0 canvas — no outer boxed card) */
+.reading-column {
+  min-width: 0;
+  max-width: var(--measure);
+}
+
+.section-block {
+  scroll-margin-top: var(--space-6);
+}
+
+.section-block + .section-block {
+  margin-block-start: var(--space-18);
+  padding-block-start: var(--space-12);
+  border-block-start: 1px solid var(--border-hairline);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-6);
+}
+
+.section-head-main {
+  min-width: 0;
+}
+
+.section-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-block-end: var(--space-1-5);
+}
+
+.section-num {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-sep {
+  opacity: 0.45;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(22px, 3vw, 27px);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+}
+
+/* Entries Stack */
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* 1. Prose / Exposition Entry */
+.entry-prose {
+  padding-block-end: var(--space-6);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.entry-prose:last-child {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+
+.entry-label {
+  margin: 0 0 var(--space-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.entry-subtag {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.entry-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.entry-source {
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  overflow-wrap: break-word;
+}
+
+/* 2. Quranic Verse Sheet — Elevated White/Charcoal Surface (Level 2) */
+.entry-verse {
+  margin: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-raised);
+  box-shadow: var(--shadow-sheet);
+  border: 1px solid var(--border-hairline);
+}
+
+.verse-text {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(20px, 2.6vw, 23px);
+  line-height: 2.2;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.verse-bracket {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.verse-cite {
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Hadith & Scholarly Quotation — Editorial Blockquote */
+.entry-quote {
+  margin: 0;
+  padding-block: var(--space-1);
+  padding-inline-start: var(--space-6);
+  border-inline-start: 2px solid var(--border-hairline);
+}
+
+.entry-quote--primary {
+  border-inline-start-color: var(--accent);
+}
+
+.quote-heading {
+  margin: 0 0 var(--space-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-text {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(18px, 2.3vw, 20px);
+  line-height: 2;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.quote-source {
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  font-style: normal;
+  overflow-wrap: break-word;
+}
+
+/* Section Pager (RTL: Previous on start/right, Next on end/left) */
+.pager {
+  margin-block-start: var(--space-12);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--border-hairline);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.pager-btn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 64px;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-subtle);
+  text-align: start;
+  min-width: 0;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard),
+              opacity var(--duration-fast) var(--ease-standard);
+}
+
+.pager-btn--next {
+  text-align: end;
+  align-items: flex-end;
+}
+
+.pager-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.pager-btn:disabled {
+  opacity: 0.35;
+}
+
+.pager-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.pager-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.45;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* One-shot subtle reveal when navigating sections */
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-reveal {
+  animation: sectionReveal var(--duration-base) var(--ease-emphasised) both;
+}
+
+/* Hover States Gated Behind Pointer Capability (Interfaces.dev #47) */
+@media (hover: hover) {
+  .seg-btn:not([aria-pressed="true"]):hover {
+    color: var(--text-primary);
+  }
+
+  .icon-btn:hover {
+    background-color: var(--surface-subtle);
+    color: var(--text-primary);
+  }
+
+  .icon-btn--surface:hover {
+    background-color: var(--surface-hover);
+  }
+
+  .toc-item:not([aria-selected="true"]):not([aria-current="location"]):hover {
+    background-color: var(--surface-subtle);
+    color: var(--text-primary);
+  }
+
+  .pager-btn:not(:disabled):hover {
+    background-color: var(--surface-hover);
+  }
+}
+
+/* Touch Devices: Comfortable 44px Hit Areas */
+@media (pointer: coarse) {
+  .seg-btn {
+    min-height: 36px;
+  }
+
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .toc-item {
+    min-height: 44px;
+  }
+}
+
+/* Tablet (768–959px): Keep Right-Side Index Visible with Compact Spacing */
+@media (max-width: 959px) and (min-width: 768px) {
+  .topbar-inner,
+  .page {
+    padding-inline: 24px;
+  }
+
+  .workspace {
+    grid-template-columns: 216px minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+/* Mobile (< 768px): Clean Reading Column + Bottom Sheet Index Trigger (No Middle Button Strip) */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .topbar-inner {
+    min-height: 56px;
+    padding-inline: var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .mobile-toc-trigger {
+    display: inline-flex;
+    min-height: 44px;
+    padding-inline-start: var(--space-2);
+    padding-inline-end: var(--space-3);
+  }
+
+  .topbar-kicker,
+  .topbar-dot {
+    display: none;
+  }
+
+  .page {
+    padding-inline: var(--space-4);
+    padding-block-start: var(--space-6);
+  }
+
+  .dossier-header {
+    padding-block-end: var(--space-6);
+  }
+
+  .dossier-lead {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .colophon {
+    margin-block-start: var(--space-4);
+    gap: var(--space-2) var(--space-4);
+    font-size: 13px;
+  }
+
+  .workspace {
+    display: block;
+    margin-block-start: var(--space-6);
+  }
+
+  .toc {
+    display: none;
+  }
+
+  .reading-column {
+    max-width: var(--measure);
+  }
+
+  .section-head {
+    margin-block-end: var(--space-4);
+  }
+
+  .entries {
+    gap: var(--space-6);
+  }
+
+  .entry-prose {
+    padding-block-end: var(--space-4);
+  }
+
+  .entry-verse {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .entry-quote {
+    padding-inline-start: var(--space-4);
+  }
+
+  .pager {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .pager-btn {
+    padding: var(--space-3);
+    min-height: 60px;
+    border-radius: var(--radius-md);
+  }
+
+  .pager-label {
+    font-size: 13px;
+  }
+
+  .icon-btn-label {
+    display: none;
+  }
+
+  .copy-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 0;
+  }
+
+  .seg-btn {
+    min-height: 36px;
+    padding-inline: var(--space-3);
+    font-size: 13px;
+  }
+
+  .theme-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 0;
+  }
+
+  .theme-btn-label {
+    display: none;
+  }
+}
+
+/* Reduced Motion (Interfaces.dev #48) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean Print Layout */
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  .topbar,
+  .toc,
+  .mobile-drawer,
+  .mobile-drawer-backdrop,
+  .pager,
+  .copy-btn,
+  .skip-link {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+  }
+
+  .page {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .workspace {
+    display: block;
+    margin-block-start: 24px;
+  }
+
+  .reading-column {
+    max-width: 100%;
+  }
+
+  .entry-verse {
+    break-inside: avoid;
+    background: #f9f9f8 !important;
+    box-shadow: none !important;
+    border: 1px solid #dddddd !important;
+  }
+
+  .entry-quote {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-start">
+      <button
+        type="button"
+        class="icon-btn icon-btn--surface icon-btn--with-label mobile-toc-trigger"
+        id="mobile-toc-open"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="فتح فهرس الأقسام"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h8"/></svg>
+        <span>الفهرس</span>
+      </button>
+
+      <div class="topbar-meta">
+        <span class="topbar-kicker">ملف بحثي فقهي</span>
+        <span class="topbar-dot" aria-hidden="true">·</span>
+        <span class="topbar-pos" id="topbar-pos">٠١ من ٠٨</span>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="segmented" role="group" aria-label="طريقة العرض">
+        <button type="button" class="seg-btn" data-mode="section" aria-pressed="true">أقسام</button>
+        <button type="button" class="seg-btn" data-mode="all" aria-pressed="false">الكل</button>
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn icon-btn--surface icon-btn--with-label theme-btn"
+        id="theme-toggle"
+        aria-label="التبديل إلى الوضع الداكن"
+      >
+        <span class="swap-icon" aria-hidden="true">
+          <svg class="icon icon-moon" viewBox="0 0 24 24"><path d="M20.2 14.3A8.5 8.5 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </span>
+        <span class="theme-btn-label" id="theme-label">داكن</span>
+      </button>
+    </div>
+  </div>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</header>
+
+<div class="page">
+  <section class="dossier-header" aria-labelledby="dossier-title">
+    <div class="dossier-header-inner">
+      <h1 class="dossier-title" id="dossier-title">الكريسمس وحكم المشاركة فيه</h1>
+      <p class="dossier-lead">جمعٌ للأدلة والنقول الفقهية من أمهات الكتب والمصادر الرسمية في منع المشاركة في الأعياد الدينية لغير المسلمين والتهنئة بها</p>
+
+      <ul class="colophon" aria-label="ملخص محتويات الملف">
+        <li class="colophon-item"><span class="colophon-num">٨</span><span>أقسام</span></li>
+        <li class="colophon-item"><span class="colophon-num">١٣</span><span>آية قرآنية</span></li>
+        <li class="colophon-item"><span class="colophon-num">٥</span><span>أحاديث</span></li>
+        <li class="colophon-item"><span class="colophon-num">٤</span><span>مذاهب فقهية</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <aside class="toc" aria-label="فهرس الأقسام">
+      <p class="toc-heading">فهرس الأقسام</p>
+      <div id="desktop-toc" role="tablist" aria-orientation="vertical"></div>
+    </aside>
+
+    <main class="reading-column" id="main-content" tabindex="-1">
+      <div id="reading-view"></div>
+
+      <nav class="pager" id="pager" aria-label="التنقل بين الأقسام">
+        <button type="button" class="pager-btn" id="btn-prev">
+          <span class="pager-dir">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span>السابق</span>
+          </span>
+          <span class="pager-label" id="prev-label">—</span>
+        </button>
+
+        <button type="button" class="pager-btn pager-btn--next" id="btn-next">
+          <span class="pager-dir">
+            <span>التالي</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+          <span class="pager-label" id="next-label">—</span>
+        </button>
+      </nav>
+    </main>
+  </div>
+</div>
+
+<!-- Mobile Bottom Sheet Index -->
+<div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+<div
+  class="mobile-drawer"
+  id="mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="mobile-drawer-title"
+  aria-hidden="true"
+>
+  <div class="mobile-drawer-head">
+    <h2 class="mobile-drawer-title" id="mobile-drawer-title">فهرس الأقسام</h2>
+    <button type="button" class="icon-btn" id="mobile-toc-close" aria-label="إغلاق الفهرس">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="mobile-drawer-toc"></div>
+</div>
+
+<div class="sr-only" id="live-status" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(() => {
+  const GROUPS = [
+    { id: 'creed', label: 'التأصيل العقدي والقرآني' },
+    { id: 'tradition', label: 'السنة والآثار والمذاهب' },
+    { id: 'rulings', label: 'النصوص الفقهية والفتاوى' }
+  ];
+
+  const SECTIONS = [
+    {
+      id: 's1',
+      num: '٠١',
+      group: 'creed',
+      title: 'التعريف ونطاق البحث',
+      shortTitle: 'التعريف والنطاق',
+      blocks: [
+        {
+          type: 'p',
+          label: 'الكريسمس',
+          subtag: 'Christmas',
+          text: 'عيد ديني مسيحي يحتفل بميلاد يسوع المسيح، ويرتبط في العقيدة المسيحية السائدة بالتجسّد. يوافق ٢٥ ديسمبر في معظم الكنائس، و٧ يناير في بعض الكنائس التي تتبع التقويم اليولياني. ولا يُعرف تاريخ ميلاد المسيح على وجه القطع.'
+        },
+        {
+          type: 'q',
+          label: 'من المصادر الكنسية',
+          text: '«الحقيقة التي نحتفل بها في عيد الميلاد المقدس: أن ابن الله صار إنسانًا».',
+          source: 'لقاء الفاتيكان، ٩ يناير ٢٠١٣؛ ترجمة عربية للمقتطف'
+        },
+        {
+          type: 'p',
+          label: 'العقيدة',
+          text: 'تقول غالبية الكنائس بإله واحد في ثلاثة أقانيم: الآب والابن والروح القدس، وتعتقد بتجسّد الابن. والإسلام يقرّ بميلاد عيسى عليه السلام المعجز ونبوته، وينفي ألوهيته ونسبة الولد إلى الله.'
+        }
+      ]
+    },
+    {
+      id: 's2',
+      num: '٠٢',
+      group: 'creed',
+      title: 'إبطال التثليث ونسبة الولد',
+      shortTitle: 'إبطال التثليث',
+      blocks: [
+        {
+          type: 'v',
+          surah: 'المائدة: ٧٢',
+          text: 'لَقَدْ كَفَرَ الَّذِينَ قَالُوا إِنَّ اللَّهَ هُوَ الْمَسِيحُ ابْنُ مَرْيَمَ ۖ وَقَالَ الْمَسِيحُ يَا بَنِي إِسْرَائِيلَ اعْبُدُوا اللَّهَ رَبِّي وَرَبَّكُمْ'
+        },
+        {
+          type: 'v',
+          surah: 'المائدة: ٧٣',
+          text: 'لَقَدْ كَفَرَ الَّذِينَ قَالُوا إِنَّ اللَّهَ ثَالِثُ ثَلَاثَةٍ ۘ وَمَا مِنْ إِلَٰهٍ إِلَّا إِلَٰهٌ وَاحِدٌ'
+        },
+        {
+          type: 'v',
+          surah: 'النساء: ١٧١',
+          text: 'إِنَّمَا الْمَسِيحُ عِيسَى ابْنُ مَرْيَمَ رَسُولُ اللَّهِ وَكَلِمَتُهُ أَلْقَاهَا إِلَىٰ مَرْيَمَ وَرُوحٌ مِّنْهُ ۖ فَآمِنُوا بِاللَّهِ وَرُسُلِهِ ۖ وَلَا تَقُولُوا ثَلَاثَةٌ ۚ انتَهُوا خَيْرًا لَّكُمْ'
+        },
+        {
+          type: 'v',
+          surah: 'التوبة: ٣٠',
+          text: 'وَقَالَتِ النَّصَارَى الْمَسِيحُ ابْنُ اللَّهِ ۖ ذَٰلِكَ قَوْلُهُم بِأَفْوَاهِهِمْ ۖ يُضَاهِئُونَ قَوْلَ الَّذِينَ كَفَرُوا مِن قَبْلُ ۚ قَاتَلَهُمُ اللَّهُ ۚ أَنَّىٰ يُؤْفَكُونَ'
+        },
+        {
+          type: 'v',
+          surah: 'مريم: ٨٨–٩٣',
+          text: 'وَقَالُوا اتَّخَذَ الرَّحْمَٰنُ وَلَدًا * لَّقَدْ جِئْتُمْ شَيْئًا إِدًّا … وَمَا يَنبَغِي لِلرَّحْمَٰنِ أَن يَتَّخِذَ وَلَدًا * إِن كُلُّ مَن فِي السَّمَاوَاتِ وَالْأَرْضِ إِلَّا آتِي الرَّحْمَٰنِ عَبْدًا'
+        }
+      ]
+    },
+    {
+      id: 's3',
+      num: '٠٣',
+      group: 'creed',
+      title: 'التوحيد والشعائر',
+      shortTitle: 'التوحيد والشعائر',
+      blocks: [
+        {
+          type: 'v',
+          surah: 'الإخلاص: ١–٤',
+          text: 'قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ * لَمْ يَلِدْ وَلَمْ يُولَدْ * وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ'
+        },
+        {
+          type: 'v',
+          surah: 'الفرقان: ٧٢',
+          text: 'وَالَّذِينَ لَا يَشْهَدُونَ الزُّورَ وَإِذَا مَرُّوا بِاللَّغْوِ مَرُّوا كِرَامًا'
+        },
+        {
+          type: 'v',
+          surah: 'المائدة: ٢',
+          text: 'وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ'
+        },
+        {
+          type: 'v',
+          surah: 'المائدة: ٤٨',
+          text: 'لِكُلٍّ جَعَلْنَا مِنكُمْ شِرْعَةً وَمِنْهَاجًا'
+        },
+        {
+          type: 'v',
+          surah: 'الحج: ٦٧',
+          text: 'لِّكُلِّ أُمَّةٍ جَعَلْنَا مَنسَكًا هُمْ نَاسِكُوهُ ۖ فَلَا يُنَازِعُنَّكَ فِي الْأَمْرِ ۚ وَادْعُ إِلَىٰ رَبِّكَ ۖ إِنَّكَ لَعَلَىٰ هُدًى مُّسْتَقِيمٍ'
+        },
+        {
+          type: 'v',
+          surah: 'الشورى: ٢١',
+          text: 'أَمْ لَهُمْ شُرَكَاءُ شَرَعُوا لَهُم مِّنَ الدِّينِ مَا لَمْ يَأْذَن بِهِ اللَّهُ'
+        },
+        {
+          type: 'v',
+          surah: 'الجاثية: ١٨',
+          text: 'ثُمَّ جَعَلْنَاكَ عَلَىٰ شَرِيعَةٍ مِّنَ الْأَمْرِ فَاتَّبِعْهَا وَلَا تَتَّبِعْ أَهْوَاءَ الَّذِينَ لَا يَعْلَمُونَ'
+        },
+        {
+          type: 'v',
+          surah: 'الزمر: ٧',
+          text: 'وَلَا يَرْضَىٰ لِعِبَادِهِ الْكُفْرَ'
+        }
+      ]
+    },
+    {
+      id: 's4',
+      num: '٠٤',
+      group: 'tradition',
+      title: 'الأحاديث المستدل بها',
+      shortTitle: 'الأحاديث',
+      blocks: [
+        {
+          type: 'q',
+          primary: true,
+          label: '١ · النهي عن التشبه',
+          text: '«مَنْ تَشَبَّهَ بِقَوْمٍ فَهُوَ مِنْهُمْ».',
+          source: 'ابن عمر رضي الله عنهما · سنن أبي داود ٤٠٣١ · حديث حسن'
+        },
+        {
+          type: 'q',
+          primary: true,
+          label: '٢ · إبدال أعياد الجاهلية',
+          text: '«إِنَّ اللَّهَ قَدْ أَبْدَلَكُمْ بِهِمَا خَيْرًا مِنْهُمَا: يَوْمَ الْأَضْحَى وَيَوْمَ الْفِطْرِ».',
+          source: 'أنس رضي الله عنه · سنن أبي داود ١١٣٤ · سنن النسائي ١٥٥٦ · صحيح'
+        },
+        {
+          type: 'q',
+          primary: true,
+          label: '٣ · لكل قوم عيد',
+          text: '«يَا أَبَا بَكْرٍ، إِنَّ لِكُلِّ قَوْمٍ عِيدًا، وَهَذَا عِيدُنَا».',
+          source: 'عائشة رضي الله عنها · صحيح البخاري ٩٥٢ · صحيح مسلم ٨٩٢'
+        },
+        {
+          type: 'q',
+          primary: true,
+          label: '٤ · الوفاء بالنذر',
+          text: 'سأل النبي ﷺ: «هَلْ كَانَ فِيهَا وَثَنٌ مِنْ أَوْثَانِ الْجَاهِلِيَّةِ يُعْبَدُ؟ … هَلْ كَانَ فِيهَا عِيدٌ مِنْ أَعْيَادِهِمْ؟» ثم قال: «أَوْفِ بِنَذْرِكَ، فَإِنَّهُ لَا وَفَاءَ لِنَذْرٍ فِي مَعْصِيَةِ اللَّهِ».',
+          source: 'ثابت بن الضحاك رضي الله عنه · سنن أبي داود ٣٣١٣ · صحيح'
+        },
+        {
+          type: 'q',
+          primary: true,
+          label: '٥ · اتباع سنن من قبلنا',
+          text: '«لَتَتَّبِعُنَّ سَنَنَ مَنْ كَانَ قَبْلَكُمْ شِبْرًا بِشِبْرٍ وَذِرَاعًا بِذِرَاعٍ … قُلْنَا: الْيَهُودُ وَالنَّصَارَى؟ قَالَ: فَمَنْ؟».',
+          source: 'أبو سعيد الخدري رضي الله عنه · صحيح البخاري ٣٤٥٦ · صحيح مسلم ٢٦٦٩'
+        }
+      ]
+    },
+    {
+      id: 's5',
+      num: '٠٥',
+      group: 'tradition',
+      title: 'الصحابة والتابعون والمفسرون',
+      shortTitle: 'السلف والمفسرون',
+      blocks: [
+        {
+          type: 'q',
+          primary: true,
+          label: 'عمر بن الخطاب رضي الله عنه · اجتناب أعيادهم',
+          text: '«اجْتَنِبُوا أَعْدَاءَ اللَّهِ فِي عِيدِهِمْ».',
+          source: 'السنن الكبرى للبيهقي (٩/٢٣٤) · شعب الإيمان للبيهقي ٨٩٤٠'
+        },
+        {
+          type: 'q',
+          label: 'عمر بن الخطاب رضي الله عنه · الدخول في الكنائس',
+          text: '«لَا تَدْخُلُوا عَلَى الْمُشْرِكِينَ فِي كَنَائِسِهِمْ يَوْمَ عِيدِهِمْ، فَإِنَّ السُّخْطَةَ تَنْزِلُ عَلَيْهِمْ».',
+          source: 'السنن الكبرى للبيهقي (٩/٢٣٤) · أثر في اتصاله نظر'
+        },
+        {
+          type: 'q',
+          label: 'عبد الله بن عمرو بن العاص رضي الله عنهما',
+          text: '«مَنْ بَنَى بِبِلَادِ الْأَعَاجِمِ فَصَنَعَ نَيْرُوزَهُمْ وَمِهْرَجَانَهُمْ، وَتَشَبَّهَ بِهِمْ حَتَّى يَمُوتَ وَهُوَ كَذَلِكَ، حُشِرَ مَعَهُمْ يَوْمَ الْقِيَامَةِ».',
+          source: 'السنن الكبرى للبيهقي (٩/٢٣٤)؛ أورده ابن تيمية في اقتضاء الصراط المستقيم · موقوف'
+        },
+        {
+          type: 'p',
+          label: 'أبو العالية وطاوس ومجاهد والضحاك وغيرهم',
+          text: 'في تفسير ﴿وَالَّذِينَ لَا يَشْهَدُونَ الزُّورَ﴾: قال أبو العالية وطاوس ومجاهد والضحاك والربيع بن أنس: «أعياد المشركين». وقال محمد بن سيرين: «هو الشعانين». وعن عمرو بن مرة: «لا يمالئون أهل الشرك على شركهم ولا يخالطونهم».',
+          source: 'جامع البيان في تأويل القرآن للطبري، تفسير سورة الفرقان: ٧٢'
+        },
+        {
+          type: 'q',
+          label: 'الإمام ابن جرير الطبري (ت ٣١٠هـ)',
+          text: '«وأولى الأقوال بالصواب أن يُقال: والذين لا يشهدون شيئًا من الباطل؛ لا شركًا، ولا غناءً، ولا كذبًا، ولا أعياد المشركين، ولا غير ذلك؛ لأن الله عمّ بقوله: ﴿لَا يَشْهَدُونَ الزُّورَ﴾».',
+          source: 'جامع البيان في تأويل القرآن، سورة الفرقان: ٧٢'
+        }
+      ]
+    },
+    {
+      id: 's6',
+      num: '٠٦',
+      group: 'tradition',
+      title: 'فقهاء المذاهب الأربعة',
+      shortTitle: 'المذاهب الأربعة',
+      blocks: [
+        {
+          type: 'q',
+          label: 'الحنفية · أبو حفص الكبير والزيلعي (ت ٧٤٣هـ) وابن نجيم (ت ٩٧٠هـ)',
+          text: '«والإعطاء باسم النيروز والمهرجان لا يجوز؛ أي الهدايا باسم هذين اليومين حرام بل كفر. وقال أبو حفص الكبير رحمه الله: لو أن رجلًا عبد الله خمسين سنة، ثم جاء يوم النيروز وأهدى لبعض المشركين بيضة يريد به تعظيم ذلك اليوم، فقد كفر وحبط عمله».',
+          source: 'تبيين الحقائق شرح كنز الدقائق للزيلعي · البحر الرائق لابن نجيم، باب مسائل شتى'
+        },
+        {
+          type: 'q',
+          label: 'الحنفية · الحصكفي (ت ١٠٨٨هـ) وابن عابدين',
+          text: '«والإعطاء باسم النيروز والمهرجان لا يجوز».',
+          source: 'الدر المختار مع رد المحتار لابن عابدين: «بأن قال هدية هذا اليوم»'
+        },
+        {
+          type: 'q',
+          label: 'المالكية · ابن الحاج العبدري (ت ٧٣٧هـ)',
+          text: '«وبقي الكلام على المواسم التي اعتادها أكثرهم وهم يعلمون أنها مواسم مختصة بأهل الكتاب؛ فتشبه بعض أهل الوقت بهم فيها، وشاركوهم في تعظيمها … ولا يحل لمسلم أن يبيع نصرانيًا شيئًا من مصلحة عيده؛ لا لحمًا ولا إدامًا ولا ثوبًا، ولا يُعارون شيئًا ولو دابة؛ إذ هو معاونة لهم على كفرهم».',
+          source: 'المدخل لابن الحاج المالكي، ج٢، فصل في ذكر بعض مواسم أهل الكتاب'
+        },
+        {
+          type: 'p',
+          label: 'المالكية · ابن القاسم وابن حبيب',
+          text: 'نُقلت كراهة ابن القاسم إهداء المسلم للنصراني في عيده مكافأةً له، ومنع إعانتهم على مصالح أعيادهم، ونُسب القول إلى الإمام مالك. (بالمعنى)',
+          source: 'البيان والتحصيل لابن رشد الجد'
+        },
+        {
+          type: 'q',
+          label: 'الشافعية · الخطيب الشربيني (ت ٩٧٧هـ)',
+          text: '«وعزّر من وافق الكفار في أعيادهم … ومن هنّأه بعيده».',
+          source: 'مغني المحتاج إلى معرفة معاني ألفاظ المنهاج، فصل التعزير'
+        },
+        {
+          type: 'q',
+          label: 'الشافعية · ابن حجر الهيتمي (ت ٩٧٤هـ)',
+          text: '«ومن أقبح البدع موافقة المسلمين النصارى في أعيادهم بالتشبه بأكلهم والهدية لهم وقبول هديتهم فيه، وقد قال ﷺ: من تشبه بقوم فهو منهم».',
+          source: 'الفتاوى الفقهية الكبرى لابن حجر الهيتمي، باب الردة'
+        },
+        {
+          type: 'p',
+          label: 'الشافعية · الحافظ شمس الدين الذهبي (ت ٧٤٨هـ)',
+          text: 'أفرد رسالة خاصة في التحذير من مشاركة النصارى في أعيادهم ومواسمهم، وبيّن أن الأعياد في الإسلام توقيفية لا يجوز فيها موافقة أهل الكتاب ولا إظهار شعائر أعيادهم.',
+          source: 'تشبه الخسيس بأهل الخميس في رد التشبه بالمشركين'
+        },
+        {
+          type: 'q',
+          label: 'الحنابلة · منصور البهوتي (ت ١٠٥١هـ)',
+          text: '«ويحرم شهود عيد اليهود والنصارى، وبيعه لهم فيه، ومهاداتهم لعيدهم؛ لما في ذلك من تعظيمهم، فيشبه بداءتهم بالسلام».',
+          source: 'كشاف القناع عن متن الإقناع للبهوتي، فصل في أحكام أهل الذمة'
+        }
+      ]
+    },
+    {
+      id: 's7',
+      num: '٠٧',
+      group: 'rulings',
+      title: 'نصوص في المشاركة والتهنئة',
+      shortTitle: 'المشاركة والتهنئة',
+      blocks: [
+        {
+          type: 'q',
+          primary: true,
+          label: 'ابن تيمية (ت ٧٢٨هـ) · الأعياد من أخص شعائر الشرائع',
+          text: '«الأعياد من جملة الشرع والمناهج والمناسك … بل إن الأعياد من أخص ما تتميز به الشرائع، ومن أظهر ما لها من الشعائر؛ فالموافقة فيها موافقة في أخص شرائع الكفر وأظهر شعائره».',
+          source: 'اقتضاء الصراط المستقيم لمخالفة أصحاب الجحيم'
+        },
+        {
+          type: 'q',
+          primary: true,
+          label: 'ابن تيمية · التشبه فيما يختص بأعيادهم',
+          text: '«لا يحل للمسلمين أن يتشبهوا بهم في شيء مما يختص بأعيادهم، لا من طعام، ولا لباس، ولا اغتسال، ولا إيقاد نيران».',
+          source: 'مجموع الفتاوى ٢٥/٣٢٩'
+        },
+        {
+          type: 'p',
+          label: 'ابن تيمية · الهدية والمشاركة',
+          text: 'ذكر في الاقتضاء آثارًا في قبول هدايا غير المسلمين يوم عيدهم، وفرّق بين الهدية التي لا تعين على شعائر العيد وما أُهدي لأجله أو أعان عليه. (بالمعنى)',
+          source: 'اقتضاء الصراط المستقيم لمخالفة أصحاب الجحيم'
+        },
+        {
+          type: 'q',
+          primary: true,
+          label: 'ابن القيم (ت ٧٥١هـ) · الحضور',
+          text: '«ولا يجوز للمسلمين حضور أعياد المشركين باتفاق أهل العلم الذين هم أهله».',
+          source: 'أحكام أهل الذمة لابن قيم الجوزية'
+        },
+        {
+          type: 'q',
+          primary: true,
+          label: 'ابن القيم · التهنئة',
+          text: '«وأما التهنئة بشعائر الكفر المختصة به فحرام بالاتفاق، مثل أن يهنئهم بأعيادهم وصومهم».',
+          source: 'أحكام أهل الذمة لابن قيم الجوزية'
+        }
+      ]
+    },
+    {
+      id: 's8',
+      num: '٠٨',
+      group: 'rulings',
+      title: 'فتاوى العلماء المعاصرين',
+      shortTitle: 'الفتاوى المعاصرة',
+      blocks: [
+        {
+          type: 'q',
+          label: 'الشيخ محمد بن إبراهيم آل الشيخ (ت ١٣٨٩هـ)',
+          text: '«وهذا أمر منكر ما كان ينبغي لهم فعله، ولا نشك في أنكم تعرفون عدم جواز ذلك، وما ذكره أهل العلم من الاتفاق على حظر مشاركة الكفار من مشركين وأهل كتاب في أعيادهم، فنأمل منكم ملاحظة منع ما يرد بالبلاد من هذه الهدايا وما في حكمها مما هو خصائص عيدهم».',
+          source: 'فتاوى ورسائل سماحة الشيخ محمد بن إبراهيم آل الشيخ'
+        },
+        {
+          type: 'q',
+          label: 'الشيخ عبد العزيز بن باز',
+          text: '«لا يجوز للمسلم ولا للمسلمة مشاركة النصارى أو اليهود أو غيرهم من الكفرة في أعيادهم، بل يجب ترك ذلك». وفي موضع آخر: لا تهنئتهم ولا إعانتهم عليها.',
+          source: 'الموقع الرسمي لسماحة الشيخ ابن باز · مجموع فتاوى ومقالات متنوعة'
+        },
+        {
+          type: 'q',
+          label: 'الشيخ محمد بن صالح العثيمين',
+          text: '«تهنئة الكفار بعيد الكريسمس أو غيره من أعيادهم الدينية حرام بالاتفاق». وأفتى بمنع إقامة الحفلات وتبادل الهدايا وتوزيع الحلوى وتعطيل الأعمال لأجلها.',
+          source: 'مجموع فتاوى ورسائل فضيلة الشيخ محمد بن صالح العثيمين، ج٣'
+        },
+        {
+          type: 'q',
+          label: 'الشيخ صالح الفوزان',
+          text: '«هذا حرام ولا يجوز للمسلمين أن يشاركوا الكفار في أعيادهم ولا يحضروها ولا يهنئوهم بها».',
+          source: 'الموقع الرسمي للشيخ صالح الفوزان · فتوى صوتية'
+        },
+        {
+          type: 'q',
+          label: 'اللجنة الدائمة للبحوث العلمية والإفتاء',
+          text: '«لا تجوز مشاركة النصارى ولا غيرهم من الكفار في أعيادهم؛ لأن هذا من التعاون على الإثم والعدوان، ومن إقرار المنكر، ولو شاركهم فيها من ينتسب إلى العلم؛ لما في ذلك من تكثير عددهم، والإعانة على الإثم».',
+          source: 'فتاوى اللجنة الدائمة للبحوث العلمية والإفتاء، المجموعة الأولى · فتوى رقم ٢٥٤٠'
+        }
+      ]
+    }
+  ];
+
+  const groupLabels = Object.fromEntries(GROUPS.map(g => [g.id, g.label]));
+
+  const esc = (str) =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const dom = {
+    root: document.documentElement,
+    progressFill: document.getElementById('progress-fill'),
+    topbarPos: document.getElementById('topbar-pos'),
+    desktopToc: document.getElementById('desktop-toc'),
+    mobileDrawer: document.getElementById('mobile-drawer'),
+    mobileDrawerBackdrop: document.getElementById('mobile-drawer-backdrop'),
+    mobileDrawerToc: document.getElementById('mobile-drawer-toc'),
+    mobileTocOpen: document.getElementById('mobile-toc-open'),
+    mobileTocClose: document.getElementById('mobile-toc-close'),
+    view: document.getElementById('reading-view'),
+    pager: document.getElementById('pager'),
+    btnPrev: document.getElementById('btn-prev'),
+    btnNext: document.getElementById('btn-next'),
+    prevLabel: document.getElementById('prev-label'),
+    nextLabel: document.getElementById('next-label'),
+    liveStatus: document.getElementById('live-status'),
+    modeButtons: Array.from(document.querySelectorAll('[data-mode]')),
+    themeToggle: document.getElementById('theme-toggle'),
+    themeLabel: document.getElementById('theme-label')
+  };
+
+  let state = {
+    index: 0,
+    mode: 'section',
+    drawerOpen: false,
+    hasMounted: false
+  };
+
+  function announce(message) {
+    dom.liveStatus.textContent = '';
+    requestAnimationFrame(() => {
+      dom.liveStatus.textContent = message;
+    });
+  }
+
+  function renderBlock(block) {
+    if (block.type === 'v') {
+      return `
+        <figure class="entry-verse">
+          <blockquote class="verse-text"><span class="verse-bracket" aria-hidden="true">﴿</span> ${esc(block.text)} <span class="verse-bracket" aria-hidden="true">﴾</span></blockquote>
+          <figcaption class="verse-cite"><span>${esc(block.surah)}</span></figcaption>
+        </figure>
+      `;
+    }
+
+    if (block.type === 'q') {
+      const cls = block.primary ? 'entry-quote entry-quote--primary' : 'entry-quote';
+      return `
+        <figure class="${cls}">
+          <p class="quote-heading">${esc(block.label)}</p>
+          <blockquote class="quote-text">${esc(block.text)}</blockquote>
+          ${block.source ? `<figcaption class="quote-source">${esc(block.source)}</figcaption>` : ''}
+        </figure>
+      `;
+    }
+
+    const subtag = block.subtag ? ` <bdi class="entry-subtag" lang="en">${esc(block.subtag)}</bdi>` : '';
+    return `
+      <div class="entry-prose">
+        <h3 class="entry-label">${esc(block.label)}${subtag}</h3>
+        <p class="entry-body">${esc(block.text)}</p>
+        ${block.source ? `<p class="entry-source">${esc(block.source)}</p>` : ''}
+      </div>
+    `;
+  }
+
+  function renderSectionMarkup(section, idx, animate) {
+    const revealClass = animate ? ' section-reveal' : '';
+    return `
+      <article class="section-block${revealClass}" id="${section.id}" data-section-index="${idx}" aria-labelledby="heading-${section.id}">
+        <header class="section-head">
+          <div class="section-head-main">
+            <div class="section-meta">
+              <span class="section-num">${section.num}</span>
+              <span class="section-sep" aria-hidden="true">·</span>
+              <span>${esc(groupLabels[section.group])}</span>
+            </div>
+            <h2 class="section-title" id="heading-${section.id}">${esc(section.title)}</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-btn icon-btn--with-label copy-btn"
+            data-copy-section="${section.id}"
+            aria-label="نسخ رابط القسم: ${esc(section.title)}"
+          >
+            <span class="swap-icon" aria-hidden="true">
+              <svg class="icon icon-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <svg class="icon icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span class="icon-btn-label">نسخ الرابط</span>
+          </button>
+        </header>
+        <div class="entries">
+          ${section.blocks.map(renderBlock).join('')}
+        </div>
+      </article>
+    `;
+  }
+
+  function buildGroupedTocMarkup(asTabs) {
+    return GROUPS.map((group) => {
+      const items = SECTIONS.map((s, i) => ({ s, i })).filter(({ s }) => s.group === group.id);
+      return `
+        <div class="toc-group">
+          <p class="toc-group-label">${esc(group.label)}</p>
+          <div class="toc-list">
+            ${items.map(({ s, i }) => {
+              const active = i === state.index;
+              const activeAttr = asTabs
+                ? `role="tab" aria-selected="${active}" tabindex="${active ? '0' : '-1'}"`
+                : `aria-current="${active ? 'location' : 'false'}"`;
+              return `
+                <button type="button" class="toc-item" data-nav-index="${i}" ${activeAttr}>
+                  <span class="toc-num">${s.num}</span>
+                  <span class="toc-label">${esc(s.title)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function buildNavigation() {
+    const isTabs = state.mode === 'section';
+    dom.desktopToc.setAttribute('role', isTabs ? 'tablist' : 'list');
+
+    dom.desktopToc.innerHTML = buildGroupedTocMarkup(isTabs);
+    dom.mobileDrawerToc.innerHTML = buildGroupedTocMarkup(false);
+  }
+
+  function syncActiveNavIndicators() {
+    const isTabs = state.mode === 'section';
+    document.querySelectorAll('[data-nav-index]').forEach((el) => {
+      const idx = Number(el.dataset.navIndex);
+      const active = idx === state.index;
+      const inDrawer = Boolean(el.closest('#mobile-drawer-toc'));
+      if (isTabs && !inDrawer) {
+        el.setAttribute('aria-selected', String(active));
+        el.setAttribute('tabindex', active ? '0' : '-1');
+      } else {
+        el.setAttribute('aria-current', active ? 'location' : 'false');
+        el.removeAttribute('aria-selected');
+      }
+    });
+
+    const current = SECTIONS[state.index];
+    dom.topbarPos.textContent = `${current.num} من ٠٨`;
+    const ratio = (state.index + 1) / SECTIONS.length;
+    dom.progressFill.style.transform = `scaleX(${ratio})`;
+  }
+
+  function updatePager() {
+    if (state.mode === 'all') {
+      dom.pager.hidden = true;
+      return;
+    }
+
+    dom.pager.hidden = false;
+    const prev = SECTIONS[state.index - 1];
+    const next = SECTIONS[state.index + 1];
+
+    dom.btnPrev.disabled = !prev;
+    dom.prevLabel.textContent = prev ? prev.title : 'بداية الملف';
+
+    dom.btnNext.disabled = !next;
+    dom.nextLabel.textContent = next ? next.title : 'نهاية الملف';
+  }
+
+  function renderContent(options = {}) {
+    const { scroll = false, animate = state.hasMounted } = options;
+
+    if (state.mode === 'all') {
+      dom.view.innerHTML = SECTIONS.map((s, idx) => renderSectionMarkup(s, idx, false)).join('');
+      setupScrollObserver();
+    } else {
+      teardownScrollObserver();
+      const s = SECTIONS[state.index];
+      dom.view.innerHTML = renderSectionMarkup(s, state.index, animate);
+    }
+
+    buildNavigation();
+    syncActiveNavIndicators(state.hasMounted);
+    updatePager();
+
+    try {
+      history.replaceState(null, '', '#' + SECTIONS[state.index].id);
+    } catch (_) {}
+
+    if (scroll) {
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (state.mode === 'all') {
+        const target = document.getElementById(SECTIONS[state.index].id);
+        if (target) {
+          target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        }
+      } else {
+        const top = dom.view.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }
+
+    state.hasMounted = true;
+  }
+
+  function goToSection(index, options = {}) {
+    const clamped = Math.max(0, Math.min(SECTIONS.length - 1, index));
+    if (state.mode === 'section' && clamped === state.index && state.hasMounted) {
+      return;
+    }
+    state.index = clamped;
+    if (state.mode === 'all') {
+      syncActiveNavIndicators(true);
+      try {
+        history.replaceState(null, '', '#' + SECTIONS[state.index].id);
+      } catch (_) {}
+      const target = document.getElementById(SECTIONS[state.index].id);
+      if (target) {
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
+    } else {
+      renderContent({ scroll: options.scroll !== false, animate: true });
+    }
+    announce(`القسم ${SECTIONS[state.index].num}: ${SECTIONS[state.index].title}`);
+  }
+
+  /* Scroll-spy for Continuous Reading Mode */
+  let observer = null;
+
+  function teardownScrollObserver() {
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+  }
+
+  function setupScrollObserver() {
+    teardownScrollObserver();
+    if (!('IntersectionObserver' in window)) return;
+    const articles = dom.view.querySelectorAll('.section-block');
+    observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          const idx = Number(visible[0].target.dataset.sectionIndex);
+          if (!Number.isNaN(idx) && idx !== state.index) {
+            state.index = idx;
+            syncActiveNavIndicators(true);
+            try {
+              history.replaceState(null, '', '#' + SECTIONS[state.index].id);
+            } catch (_) {}
+          }
+        }
+      },
+      { rootMargin: '-40px 0px -65% 0px', threshold: 0 }
+    );
+    articles.forEach((el) => observer.observe(el));
+  }
+
+  /* Mobile Drawer Controls */
+  function setDrawerOpen(open) {
+    state.drawerOpen = open;
+    dom.mobileDrawer.dataset.open = String(open);
+    dom.mobileDrawerBackdrop.dataset.open = String(open);
+    dom.mobileDrawer.setAttribute('aria-hidden', String(!open));
+    dom.mobileTocOpen.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const currentItem = dom.mobileDrawerToc.querySelector(`[data-nav-index="${state.index}"]`);
+      if (currentItem) currentItem.focus();
+    } else {
+      dom.mobileTocOpen.focus();
+    }
+  }
+
+  dom.mobileTocOpen.addEventListener('click', () => setDrawerOpen(true));
+  dom.mobileTocClose.addEventListener('click', () => setDrawerOpen(false));
+  dom.mobileDrawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.drawerOpen) {
+      e.preventDefault();
+      setDrawerOpen(false);
+    }
+  });
+
+  /* Mode Switch */
+  function setMode(nextMode) {
+    if (nextMode !== 'section' && nextMode !== 'all') return;
+    if (state.mode === nextMode) return;
+    state.mode = nextMode;
+    dom.modeButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mode === nextMode));
+    });
+    renderContent({ scroll: false, animate: false });
+    announce(nextMode === 'all' ? 'عرض جميع الأقسام متصلة' : 'عرض الملف قسمًا بقسم');
+  }
+
+  dom.modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+  });
+
+  /* Single Light/Dark Theme Switch with Transition Suppression */
+  function syncThemeControl() {
+    const isDark = dom.root.dataset.theme === 'dark';
+    dom.themeToggle.setAttribute(
+      'aria-label',
+      isDark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن'
+    );
+    dom.themeLabel.textContent = isDark ? 'فاتح' : 'داكن';
+  }
+
+  function toggleTheme() {
+    const next = dom.root.dataset.theme === 'dark' ? 'light' : 'dark';
+    dom.root.setAttribute('data-theme-switching', '');
+    dom.root.dataset.theme = next;
+    syncThemeControl();
+    void dom.root.offsetWidth;
+    requestAnimationFrame(() => {
+      dom.root.removeAttribute('data-theme-switching');
+    });
+    try {
+      localStorage.setItem('th', next);
+    } catch (_) {}
+  }
+
+  dom.themeToggle.addEventListener('click', toggleTheme);
+  syncThemeControl();
+
+  /* Navigation Clicks */
+  function handleNavClick(e) {
+    const btn = e.target.closest('[data-nav-index]');
+    if (!btn) return;
+    const idx = Number(btn.dataset.navIndex);
+    if (state.drawerOpen) {
+      setDrawerOpen(false);
+    }
+    goToSection(idx, { scroll: true });
+  }
+
+  dom.desktopToc.addEventListener('click', handleNavClick);
+  dom.mobileDrawerToc.addEventListener('click', handleNavClick);
+
+  /* Keyboard Arrow Navigation */
+  function handleTabKeydown(e) {
+    const btn = e.target.closest('[data-nav-index]');
+    if (!btn) return;
+    const current = Number(btn.dataset.navIndex);
+    let next = null;
+
+    if (e.key === 'ArrowDown') next = (current + 1) % SECTIONS.length;
+    if (e.key === 'ArrowUp') next = (current - 1 + SECTIONS.length) % SECTIONS.length;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = SECTIONS.length - 1;
+
+    if (next !== null) {
+      e.preventDefault();
+      goToSection(next, { scroll: true });
+      const targetBtn = dom.desktopToc.querySelector(`[data-nav-index="${next}"]`);
+      if (targetBtn) targetBtn.focus();
+    }
+  }
+
+  dom.desktopToc.addEventListener('keydown', handleTabKeydown);
+
+  /* Pager Controls */
+  dom.btnPrev.addEventListener('click', () => goToSection(state.index - 1, { scroll: true }));
+  dom.btnNext.addEventListener('click', () => goToSection(state.index + 1, { scroll: true }));
+
+  /* Copy Section Link with Icon Cross-fade */
+  dom.view.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy-section]');
+    if (!btn) return;
+    const id = btn.dataset.copySection;
+    const url = location.href.split('#')[0] + '#' + id;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      }
+      btn.setAttribute('data-copied', 'true');
+      const label = btn.querySelector('.icon-btn-label');
+      if (label) label.textContent = 'تم النسخ';
+      announce('تم نسخ رابط القسم');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.removeAttribute('data-copied');
+        if (label) label.textContent = 'نسخ الرابط';
+      }, 1800);
+    } catch (_) {
+      announce('تعذر نسخ الرابط تلقائيًا');
+    }
+  });
+
+  /* Initial Hash Routing */
+  const hashMatch = /^#s(\d+)$/.exec(location.hash);
+  if (hashMatch) {
+    const parsed = Number(hashMatch[1]) - 1;
+    if (parsed >= 0 && parsed < SECTIONS.length) {
+      state.index = parsed;
+    }
+  }
+
+  window.addEventListener('hashchange', () => {
+    const m = /^#s(\d+)$/.exec(location.hash);
+    if (!m) return;
+    const idx = Number(m[1]) - 1;
+    if (idx >= 0 && idx < SECTIONS.length && idx !== state.index) {
+      goToSection(idx, { scroll: true });
+    }
+  });
+
+  renderContent({ scroll: false, animate: false });
+})();
+</script>
+</body>
+</html>
